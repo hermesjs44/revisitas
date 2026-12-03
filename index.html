@@ -54,6 +54,13 @@
         .icon-3d-shadow {
             filter: drop-shadow(0px 8px 12px rgba(15, 23, 42, 0.25));
         }
+        @keyframes pulse-border {
+            0%, 100% { border-color: rgba(16, 185, 129, 0.4); }
+            50% { border-color: rgba(16, 185, 129, 1); }
+        }
+        .timer-active-ring {
+            animation: pulse-border 2s infinite;
+        }
     </style>
 </head>
 <body class="bg-slate-50 text-slate-800 flex flex-col min-h-screen">
@@ -85,53 +92,31 @@
                 <feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#0F172A" flood-opacity="0.3"/>
             </filter>
         </defs>
-        <!-- Círculo Base 3D -->
         <circle cx="100" cy="100" r="92" fill="url(#bgGrad)" filter="url(#shadow3D)"/>
-        <!-- Destello 3D Esfera -->
         <circle cx="70" cy="50" r="35" fill="white" opacity="0.15"/>
-        
-        <!-- Cuerpo / Camisa con relieve -->
         <path d="M45 185 C45 135 68 120 100 120 C132 120 155 135 155 185 Z" fill="url(#shirtGrad)"/>
-        <!-- Cuello -->
         <path d="M85 110 L100 125 L115 110 Z" fill="#E2E8F0" opacity="0.9"/>
-
-        <!-- Cabeza y Rostro 3D -->
         <circle cx="100" cy="72" r="32" fill="url(#skinGrad)" filter="url(#shadow3D)"/>
-        <!-- Oreja -->
         <circle cx="132" cy="74" r="7" fill="#F3B08A"/>
-        <!-- Cabello Estilizado 3D -->
         <path d="M68 68 C68 38 88 32 104 32 C120 32 134 42 134 56 C134 60 128 62 124 56 C118 48 106 44 96 50 C86 56 80 68 68 68 Z" fill="#334155"/>
-
-        <!-- Mano izquierda que sostiene la Biblia -->
         <circle cx="68" cy="138" r="9" fill="url(#skinGrad)"/>
-        <!-- Mano derecha gestual (enseñando/hablando) -->
         <path d="M142 108 C150 102 162 106 158 116 C154 124 142 122 136 118 Z" fill="url(#skinGrad)" filter="url(#shadow3D)"/>
-
-        <!-- Biblia Abierta 3D -->
         <g filter="url(#shadow3D)">
-            <!-- Pasta de la Biblia -->
             <path d="M56 128 L98 136 L98 168 L54 158 Z" fill="url(#bibleGrad)"/>
             <path d="M144 128 L102 136 L102 168 L146 158 Z" fill="url(#bibleGrad)"/>
-            <!-- Páginas de la Biblia -->
             <path d="M60 126 L98 133 L98 163 L58 154 Z" fill="url(#pageGrad)"/>
             <path d="M140 126 L102 133 L102 163 L142 154 Z" fill="url(#pageGrad)"/>
-            <!-- Lomo de la Biblia -->
             <path d="M98 133 L102 133 L102 168 L98 168 Z" fill="#3B0764"/>
-            <!-- Cruz Dorada en la Biblia -->
             <path d="M76 138 H82 M79 135 V143" stroke="#F59E0B" stroke-width="2" stroke-linecap="round"/>
         </g>
-
-        <!-- Ondas de Voz / Predicación (3D Glow) -->
         <path d="M148 70 C156 74 156 84 148 88" stroke="#FDE047" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.9"/>
         <path d="M158 62 C170 70 170 88 158 96" stroke="#FDE047" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.6"/>
     </svg>
 
-    <!-- 1. PANTALLA DE INGRESO / LOGIN (OBLIGATORIA) -->
+    <!-- 1. PANTALLA DE INGRESO / LOGIN -->
     <div id="authScreen" class="fixed inset-0 bg-slate-900/90 backdrop-blur-md z-50 flex items-center justify-center p-4">
         <div class="bg-white rounded-2xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-slate-100 flex flex-col">
-            
             <div class="text-center mb-6">
-                <!-- LOGO 3D DE PREDICACIÓN -->
                 <div class="w-20 h-20 mx-auto mb-3 icon-3d-shadow transition transform hover:scale-105">
                     <svg class="w-full h-full"><use href="#svgPreaching3D"/></svg>
                 </div>
@@ -139,7 +124,6 @@
                 <p class="text-xs text-slate-500 mt-1">Ingresa a tu cuenta personal para acceder a tus registros de revisitas y estudios.</p>
             </div>
 
-            <!-- Tabs Login / Registro -->
             <div class="flex border-b border-slate-200 mb-6 bg-slate-100 p-1 rounded-xl">
                 <button id="tabSignIn" onclick="switchAuthTab('signin')" class="flex-1 py-2 text-xs font-bold rounded-lg bg-white text-indigo-600 shadow-sm transition">
                     Iniciar Sesión
@@ -149,13 +133,11 @@
                 </button>
             </div>
 
-            <!-- Error message container -->
             <div id="authError" class="hidden mb-4 p-3 bg-rose-50 border border-rose-200 text-rose-700 text-xs rounded-lg flex items-center gap-2">
                 <i class="fa-solid fa-circle-exclamation text-sm"></i>
                 <span id="authErrorMsg"></span>
             </div>
 
-            <!-- Form Email/Password -->
             <form id="authForm" onsubmit="handleEmailAuth(event)" class="space-y-4">
                 <div>
                     <label class="block text-xs font-semibold text-slate-700 mb-1">Correo Electrónico</label>
@@ -184,7 +166,6 @@
                 <span class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 bg-white px-3 text-[11px] font-medium text-slate-400">O CONTINÚA CON</span>
             </div>
 
-            <!-- Google Sign-In -->
             <button id="googleAuthBtn" class="w-full bg-white hover:bg-slate-50 text-slate-700 font-semibold py-2.5 px-4 border border-slate-300 rounded-lg shadow-sm flex items-center justify-center gap-3 transition">
                 <svg class="w-5 h-5" viewBox="0 0 24 24">
                     <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
@@ -216,10 +197,14 @@
 
                     <!-- Sync Status & User Menu -->
                     <div class="flex items-center space-x-2 sm:space-x-3">
-                        <!-- Botón para instalar PWA (Se muestra dinámicamente si el navegador lo permite) -->
                         <button id="pwaInstallBtn" onclick="installPWA()" class="hidden bg-emerald-500 hover:bg-emerald-600 text-white font-semibold px-3 py-2 rounded-lg text-sm transition flex items-center shadow-md active:scale-95">
                             <i class="fa-solid fa-download mr-1.5"></i>
                             <span class="hidden sm:inline">Instalar App</span>
+                        </button>
+
+                        <button onclick="openGoalModal()" title="Configurar Meta del Mes y WhatsApp" class="bg-indigo-600 hover:bg-indigo-500 border border-indigo-400/50 text-white font-semibold px-3 py-2 rounded-lg text-sm transition flex items-center shadow-sm active:scale-95">
+                            <i class="fa-solid fa-bullseye text-amber-300 mr-1.5"></i>
+                            <span class="hidden md:inline">Meta del Mes</span>
                         </button>
 
                         <button onclick="openStudentModal()" class="bg-amber-500 hover:bg-amber-600 text-slate-900 font-semibold px-3 py-2 rounded-lg text-sm transition flex items-center shadow-md active:scale-95">
@@ -245,7 +230,107 @@
         <!-- MAIN CONTENT -->
         <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
 
-            <!-- METRICAS / DASHBOARD -->
+            <!-- BANNER RECORDATORIO DE FIN DE MES (WHATSAPP) -->
+            <div id="monthEndReminderBanner" class="hidden mb-6 bg-gradient-to-r from-emerald-600 to-teal-700 text-white p-4 rounded-xl shadow-md border border-emerald-400 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                <div class="flex items-start sm:items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center flex-shrink-0 text-xl">
+                        <i class="fa-brands fa-whatsapp"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-sm sm:text-base flex items-center gap-2">
+                            ¡Cierre de Mes! Recuerda enviar tu informe mensual
+                            <span id="reminderMonthBadge" class="text-[10px] uppercase bg-white/20 px-2 py-0.5 rounded-full"></span>
+                        </h4>
+                        <p id="reminderSummaryText" class="text-xs text-emerald-100 mt-0.5">Tienes tus totales listos para enviar por WhatsApp.</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2 w-full sm:w-auto justify-end">
+                    <button onclick="sendMonthlyReportWhatsApp()" class="bg-white text-emerald-800 hover:bg-emerald-50 font-bold px-4 py-2 rounded-lg text-xs sm:text-sm transition shadow-sm flex items-center gap-2">
+                        <i class="fa-solid fa-paper-plane"></i> Enviar Informe
+                    </button>
+                    <button onclick="dismissMonthReminder()" title="Ocultar recordatorio por hoy" class="text-emerald-200 hover:text-white p-2">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- DASHBOARD DE PROGRESO DE META MENSUAL -->
+            <section class="bg-white p-4 sm:p-5 rounded-2xl shadow-sm border border-slate-200 mb-6">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-100">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-8 h-8 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center">
+                            <i class="fa-solid fa-trophy"></i>
+                        </div>
+                        <div>
+                            <h2 class="font-bold text-slate-800 text-sm sm:text-base">Progreso de Meta del Mes (<span id="dashboardCurrentMonthName" class="capitalize text-indigo-600">Mes Actual</span>)</h2>
+                            <p class="text-[11px] text-slate-500">Seguimiento en tiempo real de tus objetivos espirituales</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="switchTab('activity')" class="text-xs bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-semibold px-3 py-1.5 rounded-lg transition flex items-center gap-1.5 border border-indigo-200">
+                            <i class="fa-solid fa-stopwatch"></i> Cronómetro / Anotar
+                        </button>
+                        <button onclick="openGoalModal()" class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold px-3 py-1.5 rounded-lg transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-sliders"></i> Editar Meta
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <!-- Meta Horas -->
+                    <div class="bg-slate-50/80 p-3.5 rounded-xl border border-slate-200/80">
+                        <div class="flex justify-between items-center mb-1.5">
+                            <span class="text-xs font-bold text-slate-700 flex items-center gap-1.5">
+                                <i class="fa-regular fa-clock text-indigo-600"></i> Horas Predicadas
+                            </span>
+                            <span id="goalHoursLabel" class="text-xs font-bold text-indigo-700">0 / 0 hrs</span>
+                        </div>
+                        <div class="w-full bg-slate-200 rounded-full h-2.5 overflow-hidden">
+                            <div id="goalHoursBar" class="bg-indigo-600 h-2.5 rounded-full transition-all duration-500" style="width: 0%"></div>
+                        </div>
+                        <div class="flex justify-between items-center mt-1.5 text-[11px] text-slate-500">
+                            <span id="goalHoursPercent">0% completado</span>
+                            <span id="goalHoursRemaining">Sin meta definida</span>
+                        </div>
+                    </div>
+
+                    <!-- Meta Revisitas -->
+                    <div class="bg-slate-50/80 p-3.5 rounded-xl border border-slate-200/80">
+                        <div class="flex justify-between items-center mb-1.5">
+                            <span class="text-xs font-bold text-slate-700 flex items-center gap-1.5">
+                                <i class="fa-solid fa-repeat text-emerald-600"></i> Revisitas Realizadas
+                            </span>
+                            <span id="goalRevisitsLabel" class="text-xs font-bold text-emerald-700">0 / 0</span>
+                        </div>
+                        <div class="w-full bg-slate-200 rounded-full h-2.5 overflow-hidden">
+                            <div id="goalRevisitsBar" class="bg-emerald-500 h-2.5 rounded-full transition-all duration-500" style="width: 0%"></div>
+                        </div>
+                        <div class="flex justify-between items-center mt-1.5 text-[11px] text-slate-500">
+                            <span id="goalRevisitsPercent">0% completado</span>
+                            <span id="goalRevisitsRemaining">Sin meta definida</span>
+                        </div>
+                    </div>
+
+                    <!-- Meta Cursos Bíblicos -->
+                    <div class="bg-slate-50/80 p-3.5 rounded-xl border border-slate-200/80">
+                        <div class="flex justify-between items-center mb-1.5">
+                            <span class="text-xs font-bold text-slate-700 flex items-center gap-1.5">
+                                <i class="fa-solid fa-book-bible text-amber-600"></i> Diferentes Estudios
+                            </span>
+                            <span id="goalStudiesLabel" class="text-xs font-bold text-amber-700">0 / 0</span>
+                        </div>
+                        <div class="w-full bg-slate-200 rounded-full h-2.5 overflow-hidden">
+                            <div id="goalStudiesBar" class="bg-amber-500 h-2.5 rounded-full transition-all duration-500" style="width: 0%"></div>
+                        </div>
+                        <div class="flex justify-between items-center mt-1.5 text-[11px] text-slate-500">
+                            <span id="goalStudiesPercent">0% completado</span>
+                            <span id="goalStudiesRemaining">Sin meta definida</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- METRICAS DE ESTUDIANTES -->
             <section class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
                 <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200 flex items-center justify-between">
                     <div>
@@ -288,20 +373,25 @@
                 </div>
             </section>
 
-            <!-- PESTAÑAS DE NAVEGACIÓN -->
-            <div class="flex border-b border-slate-200 mb-6 bg-white rounded-t-xl px-2 pt-2 shadow-sm">
-                <button id="tabListBtn" onclick="switchTab('list')" class="px-4 py-2.5 font-medium text-sm border-b-2 border-indigo-600 text-indigo-600 flex items-center gap-2 transition">
+            <!-- PESTAÑAS DE NAVEGACIÓN (MENÚ PRINCIPAL) -->
+            <div class="flex overflow-x-auto border-b border-slate-200 mb-6 bg-white rounded-t-xl px-2 pt-2 shadow-sm">
+                <button id="tabListBtn" onclick="switchTab('list')" class="px-4 py-2.5 font-medium text-sm border-b-2 border-indigo-600 text-indigo-600 flex items-center gap-2 whitespace-nowrap transition">
                     <i class="fa-solid fa-list-check"></i> Mis Estudiantes y Revisitas
                 </button>
-                <button id="tabMapBtn" onclick="switchTab('map')" class="px-4 py-2.5 font-medium text-sm border-b-2 border-transparent text-slate-500 hover:text-slate-700 flex items-center gap-2 transition">
+                <button id="tabActivityBtn" onclick="switchTab('activity')" class="px-4 py-2.5 font-medium text-sm border-b-2 border-transparent text-slate-500 hover:text-slate-700 flex items-center gap-2 whitespace-nowrap transition">
+                    <i class="fa-solid fa-stopwatch"></i> Control de Horas y Actividad
+                    <span id="navTimerBadge" class="hidden w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+                </button>
+                <button id="tabGoalBtn" onclick="openGoalModal()" class="px-4 py-2.5 font-medium text-sm border-b-2 border-transparent text-slate-500 hover:text-slate-700 flex items-center gap-2 whitespace-nowrap transition">
+                    <i class="fa-solid fa-bullseye text-amber-500"></i> Meta a Lograr este Mes
+                </button>
+                <button id="tabMapBtn" onclick="switchTab('map')" class="px-4 py-2.5 font-medium text-sm border-b-2 border-transparent text-slate-500 hover:text-slate-700 flex items-center gap-2 whitespace-nowrap transition">
                     <i class="fa-solid fa-map-location-dot"></i> Mapa y Rutas GPS
                 </button>
             </div>
 
             <!-- SECCIÓN 1: LISTA DE ESTUDIANTES -->
             <div id="sectionList" class="space-y-4">
-
-                <!-- Filtros y Buscador -->
                 <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200 flex flex-col sm:flex-row gap-3 justify-between items-center">
                     <div class="relative w-full sm:w-80">
                         <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400"></i>
@@ -326,16 +416,13 @@
                     </div>
                 </div>
 
-                <!-- Grilla de Cards -->
                 <div id="studentsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
 
-                <!-- Loading State -->
                 <div id="loadingState" class="text-center py-12 bg-white rounded-xl border border-slate-200">
                     <i class="fa-solid fa-circle-notch fa-spin text-3xl text-indigo-600 mb-3"></i>
                     <p class="text-sm font-medium text-slate-600">Cargando tus registros personales desde Firestore...</p>
                 </div>
 
-                <!-- Empty State -->
                 <div id="emptyState" class="hidden text-center py-12 bg-white rounded-xl border border-slate-200">
                     <div class="w-16 h-16 mx-auto mb-3 text-slate-300 flex items-center justify-center rounded-full bg-slate-100">
                         <i class="fa-solid fa-book-open text-3xl"></i>
@@ -348,10 +435,159 @@
                 </div>
             </div>
 
-            <!-- SECCIÓN 2: MAPA Y RECORRIDOS GPS -->
+            <!-- SECCIÓN 2: CONTROL DE HORAS, CRONÓMETRO Y ACTIVIDAD MENSUAL -->
+            <div id="sectionActivity" class="hidden space-y-6">
+                
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <!-- TARJETA CRONÓMETRO DE ACTIVIDAD -->
+                    <div id="timerCard" class="lg:col-span-5 bg-white p-6 rounded-2xl shadow-sm border-2 border-slate-200 flex flex-col justify-between transition">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-stopwatch"></i> Cronómetro de Predicación
+                                </span>
+                                <span id="timerStatusBadge" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600">Detenido</span>
+                            </div>
+                            <p class="text-xs text-slate-500">Contabiliza tu tiempo en vivo. Al finalizar, guárdalo directo en tu listado mensual.</p>
+                        </div>
+
+                        <div class="my-6 text-center bg-slate-900 text-white py-6 px-4 rounded-2xl shadow-inner border border-slate-800">
+                            <div id="timerDisplay" class="text-4xl sm:text-5xl font-mono font-bold tracking-wider text-emerald-400">00:00:00</div>
+                            <p id="timerDecimalPreview" class="text-xs text-slate-400 mt-2">Equivale a 0.00 horas (0 min)</p>
+                        </div>
+
+                        <div class="space-y-3">
+                            <div class="grid grid-cols-2 gap-2">
+                                <button id="btnStartTimer" onclick="startActivityTimer()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-2.5 px-4 rounded-xl text-sm transition flex items-center justify-center gap-2 shadow-sm">
+                                    <i class="fa-solid fa-play"></i> Iniciar
+                                </button>
+                                <button id="btnPauseTimer" onclick="pauseActivityTimer()" class="hidden bg-amber-500 hover:bg-amber-600 text-slate-900 font-semibold py-2.5 px-4 rounded-xl text-sm transition flex items-center justify-center gap-2 shadow-sm">
+                                    <i class="fa-solid fa-pause"></i> Pausar
+                                </button>
+                                <button onclick="resetActivityTimer()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold py-2.5 px-4 rounded-xl text-sm transition flex items-center justify-center gap-2">
+                                    <i class="fa-solid fa-rotate-left"></i> Reiniciar
+                                </button>
+                            </div>
+
+                            <button id="btnSaveTimerToLog" onclick="saveTimerToActivityLog()" disabled class="w-full bg-indigo-600 disabled:bg-slate-300 disabled:cursor-not-allowed hover:bg-indigo-700 text-white font-semibold py-2.5 px-4 rounded-xl text-sm transition flex items-center justify-center gap-2 shadow-sm">
+                                <i class="fa-solid fa-cloud-arrow-up"></i> Incorporar Tiempo al Listado
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- FORMULARIO REGISTRO MANUAL DE ACTIVIDAD -->
+                    <div class="lg:col-span-7 bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                        <h3 class="font-bold text-slate-800 text-base flex items-center gap-2 mb-1">
+                            <i class="fa-solid fa-pen-to-square text-indigo-600"></i> Anotar Actividad Manualmente
+                        </h3>
+                        <p class="text-xs text-slate-500 mb-4">Registra tus horas predicadas, revisitas realizadas y diferentes estudios conducidos.</p>
+
+                        <form id="activityForm" onsubmit="handleActivityFormSubmit(event)" class="space-y-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1">Fecha *</label>
+                                    <input type="date" id="actDate" required class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1">Horas Predicadas</label>
+                                    <div class="grid grid-cols-2 gap-2">
+                                        <div class="relative">
+                                            <input type="number" id="actHours" min="0" max="24" value="0" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                                            <span class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[11px] text-slate-400">hrs</span>
+                                        </div>
+                                        <div class="relative">
+                                            <input type="number" id="actMinutes" min="0" max="59" value="0" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                                            <span class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[11px] text-slate-400">min</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1">Revisitas Realizadas</label>
+                                    <input type="number" id="actRevisits" min="0" value="0" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1">Diferentes Estudios Conducidos</label>
+                                    <input type="number" id="actStudies" min="0" value="0" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">Notas / Detalles de la jornada (Opcional)</label>
+                                <input type="text" id="actNotes" placeholder="Ej: Predicación de casa en casa y estudio con María" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                            </div>
+
+                            <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+                                <button type="button" onclick="sendMonthlyReportWhatsApp()" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 font-semibold px-3.5 py-2 rounded-lg text-xs transition flex items-center gap-1.5">
+                                    <i class="fa-brands fa-whatsapp text-sm"></i> Enviar Informe del Mes
+                                </button>
+                                <button type="submit" class="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold px-5 py-2 rounded-lg text-sm transition shadow-sm flex items-center gap-2">
+                                    <i class="fa-solid fa-plus"></i> Guardar en Listado
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- LISTADO DE ACTIVIDAD Y RESUMEN MENSUAL -->
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                    <div class="p-4 sm:p-5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-50/70">
+                        <div>
+                            <h3 class="font-bold text-slate-800 text-base flex items-center gap-2">
+                                <i class="fa-solid fa-calendar-days text-indigo-600"></i> Listado de Actividad Mensual
+                            </h3>
+                            <p class="text-xs text-slate-500">Historial detallado de horas, revisitas y cursos registrados</p>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <label class="text-xs font-semibold text-slate-600">Mes:</label>
+                            <input type="month" id="activityMonthFilter" onchange="renderActivitySection()" class="px-3 py-1.5 bg-white border border-slate-300 rounded-lg text-xs font-semibold text-slate-700 focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                        </div>
+                    </div>
+
+                    <!-- Totales del Mes Seleccionado -->
+                    <div class="grid grid-cols-3 divide-x divide-slate-200 border-b border-slate-200 bg-indigo-50/40 text-center py-3">
+                        <div>
+                            <p class="text-[11px] font-semibold text-slate-500 uppercase">Total Horas</p>
+                            <p id="monthTotalHoursDisplay" class="text-lg sm:text-xl font-bold text-indigo-700">0h 00m</p>
+                        </div>
+                        <div>
+                            <p class="text-[11px] font-semibold text-slate-500 uppercase">Total Revisitas</p>
+                            <p id="monthTotalRevisitsDisplay" class="text-lg sm:text-xl font-bold text-emerald-700">0</p>
+                        </div>
+                        <div>
+                            <p class="text-[11px] font-semibold text-slate-500 uppercase">Cursos Conducidos</p>
+                            <p id="monthTotalStudiesDisplay" class="text-lg sm:text-xl font-bold text-amber-700">0</p>
+                        </div>
+                    </div>
+
+                    <!-- Tabla / Lista de registros -->
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="border-b border-slate-200 text-[11px] font-bold uppercase text-slate-500 bg-slate-50">
+                                    <th class="py-3 px-4">Fecha</th>
+                                    <th class="py-3 px-4">Tiempo</th>
+                                    <th class="py-3 px-4">Revisitas</th>
+                                    <th class="py-3 px-4">Estudios</th>
+                                    <th class="py-3 px-4">Notas / Origen</th>
+                                    <th class="py-3 px-4 text-right">Acción</th>
+                                </tr>
+                            </thead>
+                            <tbody id="activityTableBody" class="divide-y divide-slate-100 text-xs sm:text-sm"></tbody>
+                        </table>
+                    </div>
+                    <div id="activityEmptyState" class="hidden text-center py-10 px-4">
+                        <i class="fa-regular fa-clock text-3xl text-slate-300 mb-2"></i>
+                        <p class="text-sm font-medium text-slate-600">No hay registros de actividad en este mes</p>
+                        <p class="text-xs text-slate-400 mt-0.5">Usa el cronómetro o el formulario superior para agregar tu actividad.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECCIÓN 3: MAPA Y RECORRIDOS GPS -->
             <div id="sectionMap" class="hidden space-y-4">
                 <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
-
                     <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200 flex flex-col h-full">
                         <h3 class="font-bold text-slate-800 flex items-center gap-2 mb-3">
                             <i class="fa-solid fa-route text-indigo-600"></i> Planificador de Recorrido
@@ -395,11 +631,73 @@
                         </div>
                         <div id="map" class="flex-grow rounded-lg"></div>
                     </div>
-
                 </div>
             </div>
 
         </main>
+    </div>
+
+    <!-- MODAL: META A LOGRAR ESTE MES & CONFIGURACIÓN DE INFORME WHATSAPP -->
+    <div id="goalModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-2xl max-w-md w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-100 flex flex-col">
+            <div class="px-6 py-4 border-b border-slate-100 flex justify-between items-center bg-indigo-50/70 rounded-t-2xl">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-bullseye text-indigo-600 text-lg"></i>
+                    <h3 class="font-bold text-slate-800 text-lg">Meta a Lograr este Mes</h3>
+                </div>
+                <button onclick="closeGoalModal()" class="text-slate-400 hover:text-slate-600 transition p-1">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+
+            <form id="goalForm" onsubmit="handleGoalFormSubmit(event)" class="p-6 space-y-4">
+                <p class="text-xs text-slate-500">Define tus objetivos mensuales para visualizar tu progreso en el panel principal y configura el número de WhatsApp para tu informe de fin de mes.</p>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Meta de Horas Predicadas</label>
+                    <div class="relative">
+                        <i class="fa-regular fa-clock absolute left-3 top-1/2 -translate-y-1/2 text-indigo-500"></i>
+                        <input type="number" id="goalInputHours" min="0" step="0.5" placeholder="Ej: 15, 30 o 50" class="w-full pl-9 pr-3 py-2 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Meta de Revisitas</label>
+                    <div class="relative">
+                        <i class="fa-solid fa-repeat absolute left-3 top-1/2 -translate-y-1/2 text-emerald-500"></i>
+                        <input type="number" id="goalInputRevisits" min="0" placeholder="Ej: 10" class="w-full pl-9 pr-3 py-2 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Meta de Diferentes Estudios Bíblicos</label>
+                    <div class="relative">
+                        <i class="fa-solid fa-book-bible absolute left-3 top-1/2 -translate-y-1/2 text-amber-500"></i>
+                        <input type="number" id="goalInputStudies" min="0" placeholder="Ej: 2" class="w-full pl-9 pr-3 py-2 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                    </div>
+                </div>
+
+                <div class="pt-3 border-t border-slate-200">
+                    <label class="block text-xs font-bold text-slate-700 mb-1 flex items-center gap-1.5">
+                        <i class="fa-brands fa-whatsapp text-emerald-600 text-sm"></i> WhatsApp para Informe de Fin de Mes
+                    </label>
+                    <input type="tel" id="goalInputWhatsapp" placeholder="Ej: +5493564123456" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                    <p class="text-[11px] text-slate-400 mt-1">Incluye código de país sin espacios (ej. +549...). A fin de mes recibirás un recordatorio con un clic para enviar tu informe.</p>
+                </div>
+
+                <div class="pt-4 border-t border-slate-100 flex justify-between items-center gap-2">
+                    <button type="button" onclick="sendMonthlyReportWhatsApp()" class="px-3 py-2 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 rounded-lg text-xs font-semibold transition flex items-center gap-1.5">
+                        <i class="fa-brands fa-whatsapp"></i> Probar Envío
+                    </button>
+                    <div class="flex gap-2">
+                        <button type="button" onclick="closeGoalModal()" class="px-4 py-2 border border-slate-300 text-slate-700 rounded-lg text-sm font-medium hover:bg-slate-50 transition">Cancelar</button>
+                        <button type="submit" class="px-5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-sm font-medium shadow-sm transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-check"></i> Guardar Meta
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
     </div>
 
     <!-- MODAL: REGISTRAR / EDITAR ESTUDIANTE -->
@@ -596,6 +894,7 @@
             collection, 
             doc, 
             addDoc, 
+            setDoc,
             updateDoc, 
             deleteDoc, 
             onSnapshot 
@@ -618,9 +917,14 @@
 
         // Global State
         window.students = [];
+        window.activityLogs = [];
+        window.monthlyGoal = { hours: 0, revisits: 0, studies: 0, whatsapp: '' };
         window.currentUser = null;
         window.authMode = 'signin';
-        let unsubscribeRealtime = null;
+        
+        let unsubscribeStudents = null;
+        let unsubscribeActivity = null;
+        let unsubscribeGoals = null;
 
         const appId = typeof __app_id !== 'undefined' ? __app_id : 'revisitas-app';
 
@@ -633,14 +937,19 @@
                 authScreen.classList.add('hidden');
                 document.getElementById('activeUserEmail').innerText = user.email || 'Usuario';
                 
-                // Suscribirse a los datos privados del usuario actual
                 subscribeToUserStudents(user.uid);
+                subscribeToUserActivity(user.uid);
+                subscribeToUserGoals(user.uid);
             } else {
                 authScreen.classList.remove('hidden');
                 document.getElementById('activeUserEmail').innerText = '';
-                if (unsubscribeRealtime) unsubscribeRealtime();
+                if (unsubscribeStudents) unsubscribeStudents();
+                if (unsubscribeActivity) unsubscribeActivity();
+                if (unsubscribeGoals) unsubscribeGoals();
                 window.students = [];
+                window.activityLogs = [];
                 window.renderStudents();
+                window.renderGoalDashboard();
             }
         });
 
@@ -709,14 +1018,12 @@
             }
         };
 
-        // SUSCRIPCIÓN MULTI-USUARIO A FIRESTORE
+        // 1. SUSCRIPCIÓN A ESTUDIANTES
         function subscribeToUserStudents(userId) {
-            if (unsubscribeRealtime) unsubscribeRealtime();
-
-            // RUTA DE FIRESTORE AISLADA PARA CADA USUARIO
+            if (unsubscribeStudents) unsubscribeStudents();
             const userStudentsCol = collection(db, 'artifacts', appId, 'users', userId, 'estudiantes');
 
-            unsubscribeRealtime = onSnapshot(userStudentsCol, (snapshot) => {
+            unsubscribeStudents = onSnapshot(userStudentsCol, (snapshot) => {
                 const list = [];
                 snapshot.forEach((docSnap) => {
                     list.push({ id: docSnap.id, ...docSnap.data() });
@@ -726,6 +1033,7 @@
                 document.getElementById('loadingState').classList.add('hidden');
                 window.renderDashboard();
                 window.renderStudents();
+                window.renderGoalDashboard();
 
                 if (window.map) {
                     window.renderMapMarkers();
@@ -743,7 +1051,40 @@
             });
         }
 
-        // ACCIONES CRUD ASOCIADAS AL USUARIO ACTUAL
+        // 2. SUSCRIPCIÓN A ACTIVIDAD MENSUAL (HORAS, REVISITAS, ESTUDIOS)
+        function subscribeToUserActivity(userId) {
+            if (unsubscribeActivity) unsubscribeActivity();
+            const activityCol = collection(db, 'artifacts', appId, 'users', userId, 'actividad');
+
+            unsubscribeActivity = onSnapshot(activityCol, (snapshot) => {
+                const list = [];
+                snapshot.forEach((docSnap) => {
+                    list.push({ id: docSnap.id, ...docSnap.data() });
+                });
+                window.activityLogs = list;
+                window.renderGoalDashboard();
+                window.renderActivitySection();
+                window.checkEndOfMonthReminder();
+            });
+        }
+
+        // 3. SUSCRIPCIÓN A META DEL MES Y WHATSAPP
+        function subscribeToUserGoals(userId) {
+            if (unsubscribeGoals) unsubscribeGoals();
+            const goalDocRef = doc(db, 'artifacts', appId, 'users', userId, 'configuracion', 'metaMensual');
+
+            unsubscribeGoals = onSnapshot(goalDocRef, (docSnap) => {
+                if (docSnap.exists()) {
+                    window.monthlyGoal = { hours: 0, revisits: 0, studies: 0, whatsapp: '', ...docSnap.data() };
+                } else {
+                    window.monthlyGoal = { hours: 0, revisits: 0, studies: 0, whatsapp: '' };
+                }
+                window.renderGoalDashboard();
+                window.checkEndOfMonthReminder();
+            });
+        }
+
+        // CRUD ESTUDIANTES
         window.saveStudentToFirestore = async function(studentData) {
             if (!window.currentUser) return;
             const userId = window.currentUser.uid;
@@ -790,9 +1131,47 @@
                 window.showToast('Error al actualizar visitas: ' + err.message, 'fa-triangle-exclamation text-rose-400');
             }
         };
+
+        // CRUD ACTIVIDAD MENSUAL
+        window.saveActivityToFirestore = async function(activityData) {
+            if (!window.currentUser) return;
+            const userId = window.currentUser.uid;
+            const activityCol = collection(db, 'artifacts', appId, 'users', userId, 'actividad');
+            try {
+                await addDoc(activityCol, activityData);
+                window.showToast('Actividad incorporada al listado');
+            } catch (err) {
+                window.showToast('Error al guardar actividad: ' + err.message, 'fa-triangle-exclamation text-rose-400');
+            }
+        };
+
+        window.deleteActivityFromFirestore = async function(activityId) {
+            if (!window.currentUser) return;
+            const userId = window.currentUser.uid;
+            try {
+                const docRef = doc(db, 'artifacts', appId, 'users', userId, 'actividad', activityId);
+                await deleteDoc(docRef);
+                window.showToast('Registro de actividad eliminado', 'fa-trash-can text-rose-400');
+            } catch (err) {
+                window.showToast('Error al eliminar: ' + err.message, 'fa-triangle-exclamation text-rose-400');
+            }
+        };
+
+        // GUARDAR META MENSUAL Y WHATSAPP
+        window.saveGoalToFirestore = async function(goalData) {
+            if (!window.currentUser) return;
+            const userId = window.currentUser.uid;
+            const goalDocRef = doc(db, 'artifacts', appId, 'users', userId, 'configuracion', 'metaMensual');
+            try {
+                await setDoc(goalDocRef, goalData, { merge: true });
+                window.showToast('Meta mensual y configuración guardadas');
+            } catch (err) {
+                window.showToast('Error al guardar meta: ' + err.message, 'fa-triangle-exclamation text-rose-400');
+            }
+        };
     </script>
 
-    <!-- UI APP LOGIC & UTILITIES -->
+    <!-- UI APP LOGIC, CRONÓMETRO, METAS & WHATSAPP -->
     <script>
         let map = null;
         let modalMap = null;
@@ -801,9 +1180,43 @@
         let routeLayerGroup = null;
         let selectedForRouteIds = [];
 
+        // Estado del Cronómetro Persistente
+        let timerInterval = null;
+        let timerState = {
+            isRunning: false,
+            startTime: null,
+            accumulatedMs: 0
+        };
+
         window.onload = function() {
             initModalMap();
+            initActivityDefaults();
+            loadTimerFromStorage();
         };
+
+        function getCurrentYearMonth() {
+            const now = new Date();
+            const year = now.getFullYear();
+            const month = String(now.getMonth() + 1).padStart(2, '0');
+            return `${year}-${month}`;
+        }
+
+        function getTodayISO() {
+            const now = new Date();
+            const year = now.getFullYear();
+            const month = String(now.getMonth() + 1).padStart(2, '0');
+            const day = String(now.getDate()).padStart(2, '0');
+            return `${year}-${month}-${day}`;
+        }
+
+        function initActivityDefaults() {
+            const currentYM = getCurrentYearMonth();
+            document.getElementById('actDate').value = getTodayISO();
+            document.getElementById('activityMonthFilter').value = currentYM;
+
+            const monthName = new Date().toLocaleDateString('es-ES', { month: 'long', year: 'numeric' });
+            document.getElementById('dashboardCurrentMonthName').innerText = monthName;
+        }
 
         function cleanPhoneNumber(phone) {
             if (!phone) return '';
@@ -820,6 +1233,399 @@
             }, 3000);
         }
 
+        // ==========================================
+        // LÓGICA DE METAS Y DASHBOARD DE PROGRESO
+        // ==========================================
+        function getMonthlyStats(yearMonth) {
+            const logs = (window.activityLogs || []).filter(log => log.date && log.date.startsWith(yearMonth));
+            let totalMinutes = 0;
+            let totalRevisits = 0;
+            let totalStudies = 0;
+
+            logs.forEach(log => {
+                totalMinutes += (Number(log.minutes) || 0);
+                totalRevisits += (Number(log.revisits) || 0);
+                totalStudies += (Number(log.studies) || 0);
+            });
+
+            return {
+                totalMinutes,
+                totalHoursDecimal: totalMinutes / 60,
+                hoursPart: Math.floor(totalMinutes / 60),
+                minutesPart: totalMinutes % 60,
+                totalRevisits,
+                totalStudies,
+                logs
+            };
+        }
+
+        function renderGoalDashboard() {
+            const currentYM = getCurrentYearMonth();
+            const stats = getMonthlyStats(currentYM);
+            const goal = window.monthlyGoal || { hours: 0, revisits: 0, studies: 0 };
+
+            // 1. Horas
+            const targetHours = Number(goal.hours) || 0;
+            const currentHours = Number(stats.totalHoursDecimal.toFixed(1));
+            document.getElementById('goalHoursLabel').innerText = targetHours > 0
+                ? `${stats.hoursPart}h ${String(stats.minutesPart).padStart(2, '0')}m / ${targetHours}h`
+                : `${stats.hoursPart}h ${String(stats.minutesPart).padStart(2, '0')}m`;
+            
+            const pctHours = targetHours > 0 ? Math.min(100, Math.round((stats.totalHoursDecimal / targetHours) * 100)) : 0;
+            document.getElementById('goalHoursBar').style.width = `${pctHours}%`;
+            document.getElementById('goalHoursPercent').innerText = targetHours > 0 ? `${pctHours}% completado` : 'Sin meta fijada';
+            document.getElementById('goalHoursRemaining').innerText = targetHours > 0
+                ? (stats.totalHoursDecimal >= targetHours ? '¡Meta alcanzada!' : `Faltan ${(targetHours - stats.totalHoursDecimal).toFixed(1)} hrs`)
+                : 'Configura tu meta';
+
+            // 2. Revisitas
+            const targetRevisits = Number(goal.revisits) || 0;
+            document.getElementById('goalRevisitsLabel').innerText = targetRevisits > 0
+                ? `${stats.totalRevisits} / ${targetRevisits}`
+                : `${stats.totalRevisits}`;
+            const pctRevisits = targetRevisits > 0 ? Math.min(100, Math.round((stats.totalRevisits / targetRevisits) * 100)) : 0;
+            document.getElementById('goalRevisitsBar').style.width = `${pctRevisits}%`;
+            document.getElementById('goalRevisitsPercent').innerText = targetRevisits > 0 ? `${pctRevisits}% completado` : 'Sin meta fijada';
+            document.getElementById('goalRevisitsRemaining').innerText = targetRevisits > 0
+                ? (stats.totalRevisits >= targetRevisits ? '¡Meta alcanzada!' : `Faltan ${targetRevisits - stats.totalRevisits}`)
+                : 'Configura tu meta';
+
+            // 3. Diferentes Estudios
+            const targetStudies = Number(goal.studies) || 0;
+            document.getElementById('goalStudiesLabel').innerText = targetStudies > 0
+                ? `${stats.totalStudies} / ${targetStudies}`
+                : `${stats.totalStudies}`;
+            const pctStudies = targetStudies > 0 ? Math.min(100, Math.round((stats.totalStudies / targetStudies) * 100)) : 0;
+            document.getElementById('goalStudiesBar').style.width = `${pctStudies}%`;
+            document.getElementById('goalStudiesPercent').innerText = targetStudies > 0 ? `${pctStudies}% completado` : 'Sin meta fijada';
+            document.getElementById('goalStudiesRemaining').innerText = targetStudies > 0
+                ? (stats.totalStudies >= targetStudies ? '¡Meta alcanzada!' : `Faltan ${targetStudies - stats.totalStudies}`)
+                : 'Configura tu meta';
+        }
+
+        function openGoalModal() {
+            const goal = window.monthlyGoal || { hours: 0, revisits: 0, studies: 0, whatsapp: '' };
+            document.getElementById('goalInputHours').value = goal.hours || '';
+            document.getElementById('goalInputRevisits').value = goal.revisits || '';
+            document.getElementById('goalInputStudies').value = goal.studies || '';
+            document.getElementById('goalInputWhatsapp').value = goal.whatsapp || '';
+            document.getElementById('goalModal').classList.remove('hidden');
+        }
+
+        function closeGoalModal() {
+            document.getElementById('goalModal').classList.add('hidden');
+        }
+
+        async function handleGoalFormSubmit(e) {
+            e.preventDefault();
+            const hours = parseFloat(document.getElementById('goalInputHours').value) || 0;
+            const revisits = parseInt(document.getElementById('goalInputRevisits').value, 10) || 0;
+            const studies = parseInt(document.getElementById('goalInputStudies').value, 10) || 0;
+            const whatsapp = document.getElementById('goalInputWhatsapp').value.trim();
+
+            closeGoalModal();
+            await window.saveGoalToFirestore({ hours, revisits, studies, whatsapp });
+        }
+
+        // ==========================================
+        // RECORDATORIO DE FIN DE MES Y WHATSAPP
+        // ==========================================
+        function checkEndOfMonthReminder() {
+            const now = new Date();
+            const year = now.getFullYear();
+            const month = now.getMonth();
+            const day = now.getDate();
+            const lastDayOfMonth = new Date(year, month + 1, 0).getDate();
+
+            const banner = document.getElementById('monthEndReminderBanner');
+            const dismissedKey = `dismissed_report_${getCurrentYearMonth()}_${day}`;
+
+            // Mostrar recordatorio en los últimos 4 días del mes (ej. del 27/28 al 30/31)
+            if (day >= lastDayOfMonth - 3 && !localStorage.getItem(dismissedKey)) {
+                const stats = getMonthlyStats(getCurrentYearMonth());
+                const monthName = now.toLocaleDateString('es-ES', { month: 'long' });
+                document.getElementById('reminderMonthBadge').innerText = monthName;
+                document.getElementById('reminderSummaryText').innerText =
+                    `Acumulado: ${stats.hoursPart}h ${String(stats.minutesPart).padStart(2, '0')}m • ${stats.totalRevisits} revisitas • ${stats.totalStudies} cursos bíblicos.`;
+                banner.classList.remove('hidden');
+            } else {
+                banner.classList.add('hidden');
+            }
+        }
+
+        function dismissMonthReminder() {
+            const now = new Date();
+            const dismissedKey = `dismissed_report_${getCurrentYearMonth()}_${now.getDate()}`;
+            localStorage.setItem(dismissedKey, '1');
+            document.getElementById('monthEndReminderBanner').classList.add('hidden');
+        }
+
+        function sendMonthlyReportWhatsApp() {
+            const selectedYM = document.getElementById('activityMonthFilter')?.value || getCurrentYearMonth();
+            const stats = getMonthlyStats(selectedYM);
+            const [y, m] = selectedYM.split('-');
+            const dateObj = new Date(Number(y), Number(m) - 1, 1);
+            const monthLabel = dateObj.toLocaleDateString('es-ES', { month: 'long', year: 'numeric' });
+            const capitalizedMonth = monthLabel.charAt(0).toUpperCase() + monthLabel.slice(1);
+
+            const roundedHours = Math.round(stats.totalHoursDecimal * 10) / 10;
+            const message =
+                `📋 *Informe Mensual - ${capitalizedMonth}*\n\n` +
+                `⏱️ *Horas:* ${roundedHours} (${stats.hoursPart}h ${String(stats.minutesPart).padStart(2, '0')}m)\n` +
+                `🔄 *Revisitas:* ${stats.totalRevisits}\n` +
+                `📖 *Cursos bíblicos diferentes:* ${stats.totalStudies}`;
+
+            const rawPhone = window.monthlyGoal?.whatsapp || '';
+            const cleanPhone = cleanPhoneNumber(rawPhone);
+
+            if (!cleanPhone) {
+                if (confirm('Aún no has configurado un número de WhatsApp destino en "Meta a Lograr este Mes". ¿Deseas abrir WhatsApp para elegir el contacto manualmente?')) {
+                    window.open(`https://wa.me/?text=${encodeURIComponent(message)}`, '_blank');
+                } else {
+                    openGoalModal();
+                }
+                return;
+            }
+
+            window.open(`https://wa.me/${cleanPhone}?text=${encodeURIComponent(message)}`, '_blank');
+        }
+
+        // ==========================================
+        // CRONÓMETRO DE ACTIVIDAD EN VIVO
+        // ==========================================
+        function loadTimerFromStorage() {
+            try {
+                const saved = JSON.parse(localStorage.getItem('preaching_timer_state'));
+                if (saved) {
+                    timerState = saved;
+                    if (timerState.isRunning) {
+                        startTimerTick();
+                    } else {
+                        updateTimerUI();
+                    }
+                }
+            } catch (e) {
+                console.error(e);
+            }
+        }
+
+        function persistTimerStorage() {
+            localStorage.setItem('preaching_timer_state', JSON.stringify(timerState));
+        }
+
+        function getElapsedMs() {
+            if (timerState.isRunning && timerState.startTime) {
+                return timerState.accumulatedMs + (Date.now() - timerState.startTime);
+            }
+            return timerState.accumulatedMs;
+        }
+
+        function startActivityTimer() {
+            if (timerState.isRunning) return;
+            timerState.isRunning = true;
+            timerState.startTime = Date.now();
+            persistTimerStorage();
+            startTimerTick();
+            showToast('Cronómetro iniciado');
+        }
+
+        function pauseActivityTimer() {
+            if (!timerState.isRunning) return;
+            timerState.accumulatedMs = getElapsedMs();
+            timerState.isRunning = false;
+            timerState.startTime = null;
+            persistTimerStorage();
+            if (timerInterval) clearInterval(timerInterval);
+            updateTimerUI();
+            showToast('Cronómetro en pausa', 'fa-pause text-amber-400');
+        }
+
+        function resetActivityTimer() {
+            const elapsed = getElapsedMs();
+            if (elapsed > 5000 && !confirm('¿Seguro que deseas reiniciar el cronómetro a 00:00:00 sin guardar?')) {
+                return;
+            }
+            if (timerInterval) clearInterval(timerInterval);
+            timerState = { isRunning: false, startTime: null, accumulatedMs: 0 };
+            persistTimerStorage();
+            updateTimerUI();
+        }
+
+        function startTimerTick() {
+            if (timerInterval) clearInterval(timerInterval);
+            updateTimerUI();
+            timerInterval = setInterval(updateTimerUI, 1000);
+        }
+
+        function updateTimerUI() {
+            const totalMs = getElapsedMs();
+            const totalSeconds = Math.floor(totalMs / 1000);
+            const hrs = Math.floor(totalSeconds / 3600);
+            const mins = Math.floor((totalSeconds % 3600) / 60);
+            const secs = totalSeconds % 60;
+
+            const display = `${String(hrs).padStart(2, '0')}:${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+            document.getElementById('timerDisplay').innerText = display;
+
+            const totalMinutesRounded = Math.max(totalSeconds > 0 ? 1 : 0, Math.round(totalSeconds / 60));
+            const decimalHours = (totalSeconds / 3600).toFixed(2);
+            document.getElementById('timerDecimalPreview').innerText = `Equivale a ${decimalHours} horas (${totalMinutesRounded} min)`;
+
+            const btnStart = document.getElementById('btnStartTimer');
+            const btnPause = document.getElementById('btnPauseTimer');
+            const btnSave = document.getElementById('btnSaveTimerToLog');
+            const badge = document.getElementById('timerStatusBadge');
+            const card = document.getElementById('timerCard');
+            const navBadge = document.getElementById('navTimerBadge');
+
+            if (timerState.isRunning) {
+                btnStart.classList.add('hidden');
+                btnPause.classList.remove('hidden');
+                badge.innerText = 'En curso...';
+                badge.className = 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700';
+                card.classList.add('timer-active-ring');
+                navBadge.classList.remove('hidden');
+            } else {
+                btnStart.classList.remove('hidden');
+                btnPause.classList.add('hidden');
+                badge.innerText = totalSeconds > 0 ? 'Pausado' : 'Detenido';
+                badge.className = totalSeconds > 0
+                    ? 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-700'
+                    : 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600';
+                card.classList.remove('timer-active-ring');
+                navBadge.classList.add('hidden');
+            }
+
+            btnSave.disabled = totalSeconds < 10;
+        }
+
+        async function saveTimerToActivityLog() {
+            const totalMs = getElapsedMs();
+            const totalSeconds = Math.floor(totalMs / 1000);
+            if (totalSeconds < 10) {
+                alert('El cronómetro debe tener al menos unos segundos registrados.');
+                return;
+            }
+
+            const minutesToSave = Math.max(1, Math.round(totalSeconds / 60));
+            const h = Math.floor(minutesToSave / 60);
+            const m = minutesToSave % 60;
+
+            if (!confirm(`¿Incorporar ${h}h ${String(m).padStart(2, '0')}m al listado de actividad de hoy?`)) {
+                return;
+            }
+
+            if (timerInterval) clearInterval(timerInterval);
+            timerState = { isRunning: false, startTime: null, accumulatedMs: 0 };
+            persistTimerStorage();
+            updateTimerUI();
+
+            await window.saveActivityToFirestore({
+                date: getTodayISO(),
+                minutes: minutesToSave,
+                revisits: 0,
+                studies: 0,
+                notes: 'Registrado con cronómetro',
+                source: 'timer',
+                createdAt: Date.now()
+            });
+        }
+
+        // ==========================================
+        // FORMULARIO Y LISTADO DE ACTIVIDAD MENSUAL
+        // ==========================================
+        async function handleActivityFormSubmit(e) {
+            e.preventDefault();
+            const date = document.getElementById('actDate').value;
+            const hours = parseInt(document.getElementById('actHours').value, 10) || 0;
+            const minutes = parseInt(document.getElementById('actMinutes').value, 10) || 0;
+            const revisits = parseInt(document.getElementById('actRevisits').value, 10) || 0;
+            const studies = parseInt(document.getElementById('actStudies').value, 10) || 0;
+            const notes = document.getElementById('actNotes').value.trim();
+
+            const totalMinutes = (hours * 60) + minutes;
+
+            if (totalMinutes === 0 && revisits === 0 && studies === 0) {
+                alert('Ingresa al menos horas, minutos, revisitas o estudios.');
+                return;
+            }
+
+            document.getElementById('actHours').value = 0;
+            document.getElementById('actMinutes').value = 0;
+            document.getElementById('actRevisits').value = 0;
+            document.getElementById('actStudies').value = 0;
+            document.getElementById('actNotes').value = '';
+
+            await window.saveActivityToFirestore({
+                date,
+                minutes: totalMinutes,
+                revisits,
+                studies,
+                notes: notes || 'Registro manual',
+                source: 'manual',
+                createdAt: Date.now()
+            });
+        }
+
+        function deleteActivityLog(id) {
+            if (confirm('¿Eliminar este registro del listado de actividad?')) {
+                window.deleteActivityFromFirestore(id);
+            }
+        }
+
+        function renderActivitySection() {
+            const filterYM = document.getElementById('activityMonthFilter').value || getCurrentYearMonth();
+            const stats = getMonthlyStats(filterYM);
+
+            document.getElementById('monthTotalHoursDisplay').innerText = `${stats.hoursPart}h ${String(stats.minutesPart).padStart(2, '0')}m`;
+            document.getElementById('monthTotalRevisitsDisplay').innerText = stats.totalRevisits;
+            document.getElementById('monthTotalStudiesDisplay').innerText = stats.totalStudies;
+
+            const tbody = document.getElementById('activityTableBody');
+            const emptyState = document.getElementById('activityEmptyState');
+            tbody.innerHTML = '';
+
+            const sortedLogs = [...stats.logs].sort((a, b) => {
+                if (b.date !== a.date) return b.date.localeCompare(a.date);
+                return (b.createdAt || 0) - (a.createdAt || 0);
+            });
+
+            if (sortedLogs.length === 0) {
+                emptyState.classList.remove('hidden');
+                return;
+            }
+            emptyState.classList.add('hidden');
+
+            sortedLogs.forEach(log => {
+                const mins = Number(log.minutes) || 0;
+                const h = Math.floor(mins / 60);
+                const m = mins % 60;
+                const timeFormatted = `${h}h ${String(m).padStart(2, '0')}m`;
+
+                const tr = document.createElement('tr');
+                tr.className = "hover:bg-slate-50 transition";
+                tr.innerHTML = `
+                    <td class="py-3 px-4 font-semibold text-slate-700 whitespace-nowrap">${log.date}</td>
+                    <td class="py-3 px-4 font-bold text-indigo-700 whitespace-nowrap">${timeFormatted}</td>
+                    <td class="py-3 px-4 font-semibold text-emerald-700">${log.revisits || 0}</td>
+                    <td class="py-3 px-4 font-semibold text-amber-700">${log.studies || 0}</td>
+                    <td class="py-3 px-4 text-slate-500 text-xs">
+                        ${log.source === 'timer' ? '<span class="inline-flex items-center gap-1 bg-indigo-50 text-indigo-700 px-2 py-0.5 rounded font-medium mr-1"><i class="fa-solid fa-stopwatch"></i> Cronómetro</span>' : ''}
+                        ${log.notes || ''}
+                    </td>
+                    <td class="py-3 px-4 text-right">
+                        <button onclick="deleteActivityLog('${log.id}')" title="Eliminar" class="text-slate-400 hover:text-rose-600 p-1 transition">
+                            <i class="fa-solid fa-trash-can"></i>
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        // ==========================================
+        // ESTUDIANTES Y REVISITAS
+        // ==========================================
         function getDaysSinceLastVisit(student) {
             if (!student.visits || student.visits.length === 0) return 999;
             const sorted = [...student.visits].sort((a,b) => new Date(b.date) - new Date(a.date));
@@ -919,7 +1725,6 @@
                             </span>
                         </div>
 
-                        <!-- Botones de Comunicación Rápida (WhatsApp / Llamada) -->
                         ${cleanPhone ? `
                         <div class="flex items-center gap-2 my-2.5 pt-2 border-t border-slate-100">
                             <a href="${waUrl}" target="_blank" class="flex-1 bg-emerald-500 hover:bg-emerald-600 text-white font-medium py-1.5 px-3 rounded-lg text-xs transition flex items-center justify-center gap-1.5 shadow-sm">
@@ -980,21 +1785,34 @@
 
         function switchTab(tab) {
             const listSec = document.getElementById('sectionList');
+            const actSec = document.getElementById('sectionActivity');
             const mapSec = document.getElementById('sectionMap');
+
             const listBtn = document.getElementById('tabListBtn');
+            const actBtn = document.getElementById('tabActivityBtn');
             const mapBtn = document.getElementById('tabMapBtn');
+
+            const activeClass = "px-4 py-2.5 font-medium text-sm border-b-2 border-indigo-600 text-indigo-600 flex items-center gap-2 whitespace-nowrap transition";
+            const inactiveClass = "px-4 py-2.5 font-medium text-sm border-b-2 border-transparent text-slate-500 hover:text-slate-700 flex items-center gap-2 whitespace-nowrap transition";
+
+            listSec.classList.add('hidden');
+            actSec.classList.add('hidden');
+            mapSec.classList.add('hidden');
+
+            listBtn.className = inactiveClass;
+            actBtn.className = inactiveClass;
+            mapBtn.className = inactiveClass;
 
             if (tab === 'list') {
                 listSec.classList.remove('hidden');
-                mapSec.classList.add('hidden');
-                listBtn.className = "px-4 py-2.5 font-medium text-sm border-b-2 border-indigo-600 text-indigo-600 flex items-center gap-2 transition";
-                mapBtn.className = "px-4 py-2.5 font-medium text-sm border-b-2 border-transparent text-slate-500 hover:text-slate-700 flex items-center gap-2 transition";
-            } else {
-                listSec.classList.add('hidden');
+                listBtn.className = activeClass;
+            } else if (tab === 'activity') {
+                actSec.classList.remove('hidden');
+                actBtn.className = activeClass;
+                renderActivitySection();
+            } else if (tab === 'map') {
                 mapSec.classList.remove('hidden');
-                mapBtn.className = "px-4 py-2.5 font-medium text-sm border-b-2 border-indigo-600 text-indigo-600 flex items-center gap-2 transition";
-                listBtn.className = "px-4 py-2.5 font-medium text-sm border-b-2 border-transparent text-slate-500 hover:text-slate-700 flex items-center gap-2 transition";
-                
+                mapBtn.className = activeClass;
                 setTimeout(() => {
                     initMainMap();
                     renderRouteSelectionList();
@@ -1126,7 +1944,7 @@
             document.getElementById('visitStudentId').value = st.id;
             document.getElementById('historyStudentName').innerText = st.name;
             document.getElementById('historyStudentMeta').innerText = `${st.lesson || 'Sin lección'} - ${st.address || 'Sin dirección'}`;
-            document.getElementById('visitDate').value = new Date().toISOString().split('T')[0];
+            document.getElementById('visitDate').value = getTodayISO();
             document.getElementById('visitLesson').value = st.lesson || '';
             document.getElementById('visitNotes').value = '';
 
@@ -1363,7 +2181,6 @@
     <script>
         let deferredPrompt = null;
 
-        // Registro del Service Worker para PWA
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {
                 navigator.serviceWorker.register('sw.js')
@@ -1372,7 +2189,6 @@
             });
         }
 
-        // Captura del evento de instalación PWA
         window.addEventListener('beforeinstallprompt', (e) => {
             e.preventDefault();
             deferredPrompt = e;
@@ -1382,7 +2198,6 @@
             }
         });
 
-        // Función al hacer clic en Instalar App
         async function installPWA() {
             if (!deferredPrompt) return;
             deferredPrompt.prompt();
@@ -1394,7 +2209,6 @@
             document.getElementById('pwaInstallBtn').classList.add('hidden');
         }
 
-        // Ocultar botón si la app ya fue instalada
         window.addEventListener('appinstalled', () => {
             deferredPrompt = null;
             document.getElementById('pwaInstallBtn').classList.add('hidden');
